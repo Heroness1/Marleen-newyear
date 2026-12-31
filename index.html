@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hyvää uutta vuotta, Marleen</title>
-<meta name="claude:search" content="Suomenkielinen, äänellinen uudenvuoden kortti vuodelle 2027. Elokuvamaisen alun jälkeen avautuu viisi lumista näkymää: neonkyltti, rakennettava lumiukko, toiveita lumihiutaleissa, tähtien nappauspeli ja kirje parhaalle ystävälle. Pehmeä, söpö kuvitus, poro ja norppa, musiikkia, puhetta ja ilotulituksia. Onnittelukortti ystävälle.">
+<meta name="claude:search" content="Suomenkielinen, äänellinen uudenvuoden kortti vuodelle 2027. Elokuvamaisen alun jälkeen avautuu kuusi lumista näkymää: neonkyltti, rakennettava lumiukko, toiveita lumihiutaleissa, tähtien nappauspeli kirje parhaalle ystävälle ja kelkkapeli, jossa lasketaan mäkeä ja hypitään esteiden yli. Pehmeä, söpö kuvitus, poro ja norppa, musiikkia, puhetta ja ilotulituksia. Onnittelukortti ystävälle.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Tilt+Neon&display=swap">
 <style>
 :root{--ink:#1d2b53;--pink:#d6246e;--snow:#f4f9ff;--u:112px}
@@ -59,6 +59,7 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
 <div class="sky" style="background:linear-gradient(#04142b,#0a3353 34%,#1c7681 56%,#a4ead5 72%)"></div>
 <div class="sky" style="background:linear-gradient(#101d57,#3452a8 36%,#86a4ea 56%,#dcebff 72%)"></div>
 <div class="sky" style="background:linear-gradient(#141a45,#4a3b7e 32%,#dc7390 54%,#ffcf9f 70%)"></div>
+<div class="sky" style="background:linear-gradient(#10235c,#3f5fb5 34%,#ad9ad8 54%,#ffd3c0 70%)"></div>
 <svg id="stars" aria-hidden="true"></svg>
 <svg id="aurora" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="au1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8affd9" stop-opacity="0"/><stop offset=".72" stop-color="#7dfcd2" stop-opacity=".62"/><stop offset="1" stop-color="#c9fff0" stop-opacity="0"/></linearGradient>
@@ -106,6 +107,7 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
       <span class="neon n1" aria-hidden="true">Parhaat</span><span class="neon n2" aria-hidden="true">ystävät</span><span class="neon n1" style="color:#fffbe4;text-shadow:0 0 5px #ffc93d,0 0 14px #ffb300,0 0 34px #ff9d00" aria-hidden="true">2027</span>
     </p></div>
   </div>
+  <div class="scene"><p class="title neon n1" aria-hidden="true">Kelkkamäki</p></div>
 </div>
 
 <style>
@@ -123,6 +125,7 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
 .hint.up::after{top:auto;bottom:calc(100% - 3px);border-width:2px 0 0 2px}
 .hand{width:20px;flex:none}
 .pal .hint{bottom:calc(100% + 4px)}
+
 .hold:has(.scene:nth-child(n+2):nth-child(-n+4).on)~.cast .pal .hint{display:none}
 #snowman .hint{bottom:var(--top);transition:bottom .4s}
 #game .hint{top:calc(clamp(34px,6vh,60px) + min(46vw,210px,25vh)*1.18 + 12px)}
@@ -139,6 +142,10 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
 #snowman{all:unset;display:block;position:relative;width:100%;aspect-ratio:150/236;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40px}
 #snowman>svg{position:absolute;inset:0;width:100%}
 #ember{width:86%;margin:auto}
+#m5{width:min(calc(var(--u)*2.5),82vw)}
+#ride{all:unset;display:block;width:100%;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:40px}
+#ride>svg{width:100%}#ride .hint{bottom:calc(100% + 6px);font-size:17px}
+#ride:focus-visible{outline:4px solid #ffd84d}
 </style>
 <div class="cast" id="cast">
   <svg class="land" viewBox="0 0 1100 330" aria-hidden="true">
@@ -173,6 +180,7 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
   </div>
   <div class="mid" id="m1" hidden><button id="snowman" type="button" aria-label="Lumiukko. Napauta ja rakenna."></button></div>
   <div class="mid" id="m4" hidden><div id="ember"></div></div>
+  <div class="mid" id="m5" hidden><button id="ride" type="button" aria-label="Pelaa kelkkapeliä"></button></div>
 </div>
 
 <style>
@@ -198,9 +206,11 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
   <div class="msg" hidden><h2>Toiveita sinulle</h2><div class="swap"><p class="before">Jokaisessa lumihiutaleessa on toive sinulle. Napauta niitä!</p><p class="after">Kaikkea tätä toivon sinulle, Marleen.</p></div></div>
   <div class="msg" hidden><h2>Nyt sataa tähtiä!</h2><div class="swap"><p class="before">Nappaa kymmenen.</p><p class="after">Purkki on täynnä! Olet kyllä tähti, Marleen.</p></div></div>
   <div class="msg" hidden><h2>Kiitos, Marleen</h2><p>Kun on kylmä, juodaan kaakaota.</p><p>Kun naurattaa, kerro minullekin.</p><p>Vuosi vaihtuu, mutta paras ystävä pysyy.</p><p class="from">Terveisin, paras ystäväsi Lure</p></div>
+  <div class="msg" hidden><h2>Vielä yksi yllätys!</h2><p>Hypätään kelkkaan ja lasketaan mäki alas. Varo lumipalloja!</p></div>
   <div class="nav">
     <button class="btn soft" id="back" type="button" aria-label="Edellinen" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 9H4M9 4L4 9l5 5" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="btn soft" id="fire" type="button">Raketteja!</button>
+    <button class="btn" id="play" type="button" hidden>Pelaa</button>
     <button class="btn" id="next" type="button"><span>Seuraava</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M9 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="dots" aria-hidden="true"></div>
@@ -210,6 +220,38 @@ main{position:relative;min-height:100%;display:flex;flex-direction:column;overfl
 </main>
 <style>#wipe{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}#wipe i{position:absolute;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0 40%,#dcebfc 100%);scale:0}</style>
 <div id="wipe" aria-hidden="true"></div>
+
+<style>
+#slope{position:fixed;inset:0;z-index:25;background:linear-gradient(#17377f,#5b86d6 34%,#b9b4ec 50%,#ffd9cf 66%);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#slopeCanvas{position:absolute;inset:0;width:100%;height:100%}
+#slopeTap{all:unset;position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none}
+#slope .hud{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#slope .chip{display:flex;align-items:center;gap:4px;background:#ffffffe6;border-radius:99px;height:44px;padding:0 13px 0 9px;font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+#slopeIco svg{width:28px}#slopeMugs{padding:0 9px}
+#slope .rnd{all:unset;width:44px;height:44px;border-radius:50%;background:#ffffffe6;display:grid;place-items:center;cursor:pointer;pointer-events:auto;flex:none}
+#slope .rnd svg{width:22px}#slope .rnd:focus-visible{outline:4px solid #ffd84d}
+#slopeMute[aria-pressed=true] .wave{display:none}#slopeMute[aria-pressed=false] .off{display:none}
+#slopeBar{position:absolute;left:22px;right:22px;top:72px;height:10px;border-radius:9px;background:#ffffff8c;pointer-events:none}
+#slopeBar i{position:absolute;inset:0;border-radius:9px;background:#ff5f9b;transform-origin:0 50%;transform:scaleX(0)}
+#slopeBar b{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;border:5px solid #d6246e}
+#slopeTip{position:absolute;left:16px;right:16px;top:23%;text-align:center;pointer-events:none;display:grid;justify-items:center;gap:8px}
+#slopeTip span{background:#ffd84d;border:3px solid #fff;border-radius:99px;padding:12px 22px 12px 14px;font-weight:600;font-size:23px;line-height:1.1;display:inline-flex;align-items:center;gap:8px}
+#slopeTip .hand{width:30px}#slopeTip small{font-size:17px;font-weight:500;background:#ffffffe0;border-radius:99px;padding:6px 14px}
+#slopePanel{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#10235c66}
+#slopePanel div{background:#fff;border-radius:30px;padding:22px 22px 20px;width:min(100%,380px);text-align:center;box-shadow:0 14px 40px #10235c66,inset 0 -5px 0 #e6f0fc}
+#slopePanel h2{margin:0;font-size:34px;line-height:1.1;font-weight:600;color:var(--pink)}#slopePanel p{margin:6px 0 0;font-size:18px;line-height:1.35}#slopeS{font-weight:600;font-size:20px!important}
+#slopePanel nav{display:flex;gap:10px;margin-top:16px}#slopePanel .btn{flex:1;padding:0 12px}
+</style>
+<section id="slope" hidden aria-label="Kelkkapeli">
+  <canvas id="slopeCanvas" aria-hidden="true"></canvas>
+  <button id="slopeTap" type="button" aria-label="Hyppää"></button>
+  <div class="hud"><span class="chip"><span id="slopeIco" aria-hidden="true"></span><span id="slopeStars">0</span></span><span class="chip" id="slopeMugs" role="img" aria-label="Kaakaot: 3"></span><span style="flex:1"></span>
+    <button class="rnd" id="slopeMute" type="button" aria-pressed="false" aria-label="Mykistä äänet"></button>
+    <button class="rnd" id="slopeX" type="button" aria-label="Sulje peli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#1d2b53" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+  <div id="slopeBar" aria-hidden="true"><i></i><b></b></div>
+  <div id="slopeTip"></div>
+  <div id="slopePanel" hidden><div role="dialog" aria-labelledby="slopeH"><h2 id="slopeH"></h2><p id="slopeP"></p><p id="slopeS"></p><nav><button class="btn soft" id="slopeBack" type="button">Takaisin</button><button class="btn" id="slopeGo" type="button">Uudestaan</button></nav></div></div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/dom.js"></script>
 <script>
@@ -223,26 +265,27 @@ const main=$('#main'), air=$('#air'), hold=$('#hold');
 let W=0,H=0,now=0,busy=false,started=false;
 
 /* ---------- Äänet ---------- */
-const SFX=['click','whoosh','neon','plop','chime','catch','hop','firework','win','fire'], VOX=['v0','v1a','v1b','v2a','v2b','v3a','v3b','v4'];
-const VOL={click:.5,whoosh:.4,neon:.55,plop:.9,chime:.4,catch:.4,hop:.45,firework:.7,win:.45,fire:.9};
+const SFX=['click','whoosh','neon','plop','chime','catch','hop','firework','win','fire','slide','bump','jingle','warn'], VOX=['v0','v1a','v1b','v2a','v2b','v3a','v3b','v4','v5','v5b','v5c'];
+const VOL={click:.5,whoosh:.4,neon:.55,plop:.9,chime:.4,catch:.4,hop:.45,firework:.7,win:.45,fire:.9,slide:1,bump:.8,jingle:.7,warn:.4};
 const MUS=.55, song=new Audio('audio/music.mp3');song.loop=true;song.preload='auto';song.volume=MUS;
+const ride=new Audio('audio/ride.mp3');ride.loop=true;ride.preload='none';ride.volume=MUS;let track=song,frozen=false;
 let ac=null,out=null,muted=false,voice=null,crackle=null,want='';const buf={},raw={};
 for(const n of[...VOX,...SFX])raw[n]=fetch('audio/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 function audioOn(){
   if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C){ac=new C();out=ac.createGain();out.connect(ac.destination);
     for(const n in raw)buf[n]=raw[n].then(b=>b&&new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).catch(()=>null)}}
   if(ac&&ac.state!=='running')ac.resume().catch(()=>{});
-  if(!muted)song.play().catch(()=>{});
+  if(!muted)track.play().catch(()=>{});
 }
 async function sfx(n,rate=1,vol=1,loop=false){
   if(!ac)return null;const b=await buf[n];if(!b)return null;
-  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=loop;s.playbackRate.value=rate;g.gain.value=(VOL[n]||1)*vol;s.connect(g).connect(out);s.start();return s;
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=loop;s.playbackRate.value=rate;g.gain.value=(VOL[n]||1)*vol;s.connect(g).connect(out);s.start();s.g=g;return s;
 }
-let duckT=0;function duck(to){clearInterval(duckT);duckT=setInterval(()=>{const d=to-song.volume;if(Math.abs(d)<.02){song.volume=to;clearInterval(duckT)}else song.volume+=d*.2},40)}
+let duckT=0;function duck(to){clearInterval(duckT);duckT=setInterval(()=>{const d=to-track.volume;if(Math.abs(d)<.02){track.volume=to;clearInterval(duckT)}else track.volume+=d*.2},40)}
 function hush(){want='';if(voice){try{voice.stop()}catch(e){}voice=null}duck(MUS)}
 async function say(n){hush();want=n;const s=await sfx(n);if(!s)return;if(want!==n){s.stop();return}voice=s;duck(MUS*.38);s.onended=()=>{if(voice===s){voice=null;duck(MUS)}}}
-$('#mute').onclick=e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);if(out)out.gain.value=muted?0:1;if(muted)song.pause();else audioOn()};
-document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){song.pause();ac&&ac.suspend()}else audioOn()});
+$('#mute').onclick=e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);if(out)out.gain.value=muted?0:1;if(muted)track.pause();else audioOn();$('#slopeMute').setAttribute('aria-pressed',muted)};
+document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){track.pause();ac&&ac.suspend()}else audioOn()});
 
 /* ---------- Napautusvihjeet ---------- */
 const HAND='<svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.600 12.600V4.200a2.100 2.100 0 0 1 4.200 0v6.100l5.200 1q2.700.6 2.400 3.200l-.6 3.900Q19.200 22 15.600 22h-3q-2.300 0-3.700-1.700L4.500 15.200a1.900 1.900 0 0 1 2.700-2.600Z" fill="#fff" stroke="#1d2b53" stroke-width="1.900" stroke-linejoin="round"/></svg>';
@@ -324,7 +367,7 @@ $('#flakes').innerHTML=WISH.map((w,i)=>`<button class="flake" type="button" aria
 const JAR=[[32,96],[50,98],[68,95],[40,82],[60,82],[29,70],[50,68],[71,71],[39,55],[62,55]];
 $('#meter').innerHTML=`<svg viewBox="0 0 100 118" role="img" aria-label="Tähtipurkki"><path d="M20 30Q8 38 8 52V94Q8 112 26 112H74Q92 112 92 94V52Q92 38 80 30Z" fill="#ffffff3d" stroke="#fff" stroke-width="4"/>${JAR.map(([x,y],i)=>`<g class="got" style="opacity:0;transform-box:fill-box;transform-origin:50% 50%"><path transform="translate(${x-12.5} ${y-12.5}) rotate(${i*37%50-25} 12.500 12.500) scale(.25)" d="${SP}" fill="url(#sg)"/></g>`).join('')}<path d="M18 50V88" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><rect x="17" y="13" width="66" height="17" rx="7" fill="#e58a5a"/><rect x="17" y="13" width="66" height="7" rx="3.500" fill="#ffb98f"/><path d="M14 13Q16 3 30 5Q50 -3 70 5Q84 3 86 13Q80 20 72 14Q60 19 50 14Q38 20 29 14Q19 19 14 13Z" fill="#fff"/></svg>`;
 $('#game').insertAdjacentHTML('beforeend','<div id="rain"></div>'+hint('Napauta tähtiä!','up'));
-$('.dots').innerHTML='<i class="on"></i>'+'<i></i>'.repeat(4);
+$('.dots').innerHTML='<i class="on"></i>'+'<i></i>'.repeat(5);
 
 function size(){
   W=main.clientWidth;H=main.clientHeight;const vh=innerHeight;
@@ -403,7 +446,7 @@ function drop(){
   let got=false;const take=()=>{if(got)return;got=true;const[x,y]=spot(b);b.remove();gain();if(live)boom(x,y,'ring')};
   b.addEventListener('pointerdown',take);b.onclick=take;
 }
-const VO=['v0','v1a','v2a','v3a','v4'], DONE=[0,'v1b','v2b','v3b',0];
+const VO=['v0','v1a','v2a','v3a','v4','v5'], DONE=[0,'v1b','v2b','v3b',0,0];
 function enter(i){
   const m=$$('.msg')[i];if(live){mo($('h2',m),{scale:[.8,1.050,1],opacity:[0,1,1]},{duration:.5,delay:.2});words(m,.5)}
   letters($$('.scene')[i],.1);
@@ -416,9 +459,9 @@ function show(i){
   timers.forEach(clearTimeout);timers=[];loops.forEach(a=>a.stop());loops=[];clearInterval(rainT);$('#rain').innerHTML='';hush();if(crackle){try{crackle.stop()}catch(e){}crackle=null}
   now=i;const on=(l,f)=>l.forEach((e,k)=>f(e,k===i));
   on($$('.sky'),(e,v)=>e.classList.toggle('on',v));on($$('.scene'),(e,v)=>e.classList.toggle('on',v));on($$('.msg'),(e,v)=>e.hidden=!v);on($$('.dots i'),(e,v)=>e.classList.toggle('on',v));
-  $('#aurora').style.opacity=[.55,0,1,0,.35][i];$('#stars').style.opacity=[1,0,1,1,.9][i];
-  $('#m1').hidden=i!==1;$('#m4').hidden=i!==4;$('#house').style.visibility=i===1||i===4?'hidden':'';
-  $('#back').hidden=i===0;$('#fire').hidden=!(i===0||i===4);$('#next span').textContent=i===4?'Alkuun':'Seuraava';$('#next svg').style.display=i===4?'none':'';
+  $('#aurora').style.opacity=[.55,0,1,0,.35,.3][i];$('#stars').style.opacity=[1,0,1,1,.9,.8][i];
+  $('#m1').hidden=i!==1;$('#m4').hidden=i!==4;$('#m5').hidden=i!==5;$('.row').style.visibility=i===5?'hidden':'';$('#house').style.visibility=i===1||i>3?'hidden':'';
+  $('#back').hidden=i===0;$('#fire').hidden=!(i===0||i===4);$('#play').hidden=i!==5;$('#next').classList.toggle('soft',i===5);$('#next span').textContent=i===5?'Alkuun':'Seuraava';$('#next svg').style.display=i>3?'none':'';
   scrollTo(0,0);enter(i);
 }
 // lumipallot peittävät ruudun ja näkymä vaihtuu niiden alla
@@ -431,11 +474,16 @@ function go(i){
   setTimeout(()=>{show(i);b.forEach((e,k)=>{const y=k/(c+1)|0;mo(e,{scale:[1.080,0]},{duration:.42,delay:.1+(r-y)*.035+R(0,.08),ease:'easeIn'})})},800);
   setTimeout(()=>{box.innerHTML='';busy=false},1900);
 }
-$('#next').onclick=()=>go((now+1)%5);$('#back').onclick=()=>go(now-1);
+$('#next').onclick=()=>go((now+1)%6);$('#back').onclick=()=>go(now-1);
 $('#fire').onclick=()=>{audioOn();[0,220,460,700].forEach((d,i)=>setTimeout(()=>rocket(W*(.14+i*.24)+R(-14,14),R(50,hold.offsetHeight*.6),i%2?'star':'ring',i%2?.45:.9),d));setTimeout(()=>{hop($('#poro'),1);hop($('#norppa'),1)},650)};
 $('#open').onclick=()=>{started=true;go(0);const f=()=>{$('#intro').hidden=true;main.inert=false;$('#next').focus({preventScroll:true})};live?setTimeout(f,790):f()};
 main.inert=true;
-addEventListener('keydown',e=>{if(!started)return;if(e.key==='ArrowRight'&&now<4)go(now+1);if(e.key==='ArrowLeft'&&now>0)go(now-1)});
+$('#slopeMute').innerHTML=$('#mute').innerHTML;$('#slopeMute').onclick=()=>$('#mute').click();
+// pelin käyttämät apurit; pelin ajaksi kortin oma liike pysäytetään
+window.KORTTI={$,sfx,say,hush,HAND,SM,STAR,EYE,calm:!live,
+  music(n){track.pause();track=n==='ride'?ride:song;if(n==='ride')ride.currentTime=0;track.volume=MUS;audioOn()},
+  freeze(on){frozen=on;for(const a of main.getAnimations({subtree:true}))on?a.pause():a.play();main.style.visibility=on?'hidden':'';main.inert=on;document.documentElement.style.overflow=on?'hidden':'';if(!on)$('#ride').focus({preventScroll:true})}};
+addEventListener('keydown',e=>{if(!started||frozen)return;if(e.key==='ArrowRight'&&now<5)go(now+1);if(e.key==='ArrowLeft'&&now>0)go(now-1)});
 
 /* ---------- Jatkuva liike ---------- */
 if(live){
@@ -462,9 +510,10 @@ if(live){
   wa('.wink',[{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.9},{transform:'scaleY(.1)',offset:.95},{transform:'scaleY(1)'}],{duration:3400});
 $('#aurora').animate([{transform:'translateX(-4%) scale(1.12,1)'},{transform:'translateX(4%) scale(1.2,1.14)'},{transform:'translateX(-4%) scale(1.12,1)'}],{duration:14000,iterations:Infinity,easing:'ease-in-out'});
   $$('.flake>svg').forEach((s,i)=>s.animate([{translate:'0 0'},{translate:'0 -9px'},{translate:'0 0'}],{duration:2600+i*170,iterations:Infinity,easing:'ease-in-out'}));
-  setInterval(()=>{if(!document.hidden&&started&&!busy&&(now===0||now===4))rocket(Math.random()>.5?R(W*.05,W*.22):R(W*.78,W*.95),R(50,hold.offsetHeight*.6),undefined,.28)},5200);
+  setInterval(()=>{if(!document.hidden&&started&&!busy&&!frozen&&(now===0||now===4))rocket(Math.random()>.5?R(W*.05,W*.22):R(W*.78,W*.95),R(50,hold.offsetHeight*.6),undefined,.28)},5200);
 }else $('#open').focus({preventScroll:true});
 }
 </script>
+<script src="game.js"></script>
 </body>
 </html>
