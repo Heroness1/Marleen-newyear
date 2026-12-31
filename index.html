@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyvää uutta vuotta, Marleen</title>
+<meta name="claude:search" content="Suomenkielinen uudenvuoden kortti vuodelle 2027 retropikselityylillä. Neonpikselit lentävät paikoilleen ja muodostavat tekstin Hyvää uutta vuotta 2027. Poro ja norppa pomppivat lumessa, ja napista voi ampua ilotulituksen. Onnittelukortti ystävälle.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
+<style>
+:root{--night:#2a0826;--ink:#3a0c34;--snow:#ffe9f3;--pink:#ff5fae;--mint:#74ffd8;--lemon:#fff07a;--p:8px;--n:12px;--s:5px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);color-scheme:only light;font:500 18px/1.45 "Pixelify Sans","Courier New",monospace;overflow-x:clip}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+canvas{display:block;image-rendering:pixelated}
+#sky,#aurora{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#aurora{z-index:-1;pointer-events:none}
+#air{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#air b{position:absolute;left:0;top:0;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="aurora" aria-hidden="true"></canvas>
+
+<style>
+.hold{flex:1;display:grid;place-items:center;padding:24px 16px 0}
+.sign{position:relative;margin:0;background:#1c0419;padding:calc(var(--p)*1.6);font-size:0;
+ box-shadow:0 -4px 0 #1c0419,0 4px 0 #1c0419,-4px 0 0 #1c0419,4px 0 0 #1c0419,0 -8px 0 var(--mint),0 8px 0 var(--mint),-8px 0 0 var(--mint),8px 0 0 var(--mint),-4px -4px 0 var(--mint),4px -4px 0 var(--mint),-4px 4px 0 var(--mint),4px 4px 0 var(--mint);
+ display:flex;flex-direction:column;align-items:center;gap:calc(var(--p)*2)}
+.sign::before,.sign::after{content:"";position:absolute;top:calc(100% + 8px);height:var(--post,92px);width:12px;background:#6b2a3f;border-right:4px solid #45162c;z-index:-1}
+.sign::before{left:24%}.sign::after{right:24%}
+.words,.year{display:flex;flex-direction:column;align-items:center;gap:calc(var(--p)*2)}
+.year{flex-direction:row;gap:var(--n)}
+.word{position:relative;display:block;height:calc(var(--rows)*var(--u));width:calc(var(--cols)*var(--u))}
+.word canvas{position:absolute;image-rendering:auto;pointer-events:none}
+.let{position:absolute;top:0;display:block}
+.let i{position:absolute;left:calc(var(--c)*var(--u));top:calc(var(--r)*var(--u));width:calc(var(--u) - 1px);height:calc(var(--u) - 1px);background:var(--hi);box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.22)) var(--k)}
+@media(min-width:640px){.sign{flex-direction:row;gap:calc(var(--p)*4)}.year{flex-direction:column}.words{align-items:flex-start}}
+</style>
+<div class="hold">
+  <h1 class="sign" id="sign" aria-label="Hyvää uutta vuotta 2027">
+    <span class="words" aria-hidden="true">
+      <span class="word" data-w="HYVÄÄ" style="--k:#ff5fae;--hi:#ffe3f2"></span>
+      <span class="word" data-w="UUTTA" style="--k:#2fe9b8;--hi:#e2fff6"></span>
+      <span class="word" data-w="VUOTTA" style="--k:#ffd93b;--hi:#fffbdc"></span>
+    </span>
+    <span class="year" aria-hidden="true">
+      <span class="word big" data-w="20" style="--k:#ff3d7f;--hi:#ffd4e2"></span>
+      <span class="word big" data-w="27" style="--k:#ff3d7f;--hi:#ffd4e2"></span>
+    </span>
+  </h1>
+</div>
+
+<style>
+.cast{display:flex;justify-content:space-between;align-items:flex-end;width:min(100%,680px);margin:18px auto 0;padding:0 16px;position:relative;z-index:2}
+.pal{all:unset;cursor:pointer;position:relative;display:block;-webkit-tap-highlight-color:transparent}
+.pal:focus-visible{outline:4px solid var(--ink);outline-offset:6px}
+.pal>svg{display:block;width:calc(20*var(--s));height:auto;overflow:visible}
+.stick{position:absolute;width:calc(9*var(--s));bottom:32%}
+.stick svg{display:block;width:100%;overflow:visible}
+#poro .stick{right:calc(-6*var(--s))}#norppa .stick{left:calc(-6*var(--s))}
+.shadow{position:absolute;left:8%;right:8%;bottom:-6px;height:12px;background:#f3a9cb;z-index:-1}
+</style>
+<div class="cast" id="cast">
+  <button class="pal" id="poro" aria-label="Poro. Napauta, niin se hyppää."><span class="shadow"></span></button>
+  <button class="pal" id="norppa" aria-label="Norppa. Napauta, niin se hyppää."><span class="shadow"></span></button>
+</div>
+
+<style>
+.talk{position:relative;z-index:3;width:min(100% - 48px,632px);margin:26px auto 28px;background:#fff;padding:16px 18px 18px;
+ box-shadow:0 -4px 0 #fff,0 4px 0 #fff,-4px 0 0 #fff,4px 0 0 #fff,0 -8px 0 var(--ink),0 8px 0 var(--ink),-8px 0 0 var(--ink),8px 0 0 var(--ink),-4px -4px 0 var(--ink),4px -4px 0 var(--ink),-4px 4px 0 var(--ink),4px 4px 0 var(--ink)}
+.talk h2{margin:0 0 4px;font-size:26px;line-height:1.1;font-weight:700;color:#c4125f}
+.talk p{margin:0 0 4px;font-size:clamp(18px,2.6vw,21px);line-height:1.4;text-wrap:pretty}
+.talk p span{display:inline-block}
+.keys{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.keys button{font:600 18px/1 "Pixelify Sans","Courier New",monospace;color:var(--ink);background:var(--mint);border:0;padding:0 10px;min-height:44px;cursor:pointer;box-shadow:inset 0 -5px 0 #2cc79f,0 0 0 4px var(--ink);flex:1 1 auto}
+.keys button+button{background:var(--lemon);box-shadow:inset 0 -5px 0 #e3bd2e,0 0 0 4px var(--ink)}
+.keys button:active{padding-top:4px;box-shadow:0 0 0 4px var(--ink)}
+.keys button:focus-visible{outline:4px solid #c4125f;outline-offset:5px}
+</style>
+<section class="talk" id="talk">
+  <h2>Hei Marleen!</h2>
+  <p>Kiitos, että olet ollut minulle hyvä ystävä.</p>
+  <p>Toivon, että saamme kulkea yhdessä aina.</p>
+  <div class="keys">
+    <button id="fire" type="button">Ammu raketteja</button>
+    <button id="again" type="button">Uudestaan</button>
+  </div>
+</section>
+<div id="air" aria-hidden="true"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/dom.js"></script>
+<script>
+{
+const $=q=>document.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const R=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+// Framer Motion (DOM-versio). Jos kirjasto ei lataudu, kortti näkyy valmiina ilman liikettä.
+const FM=window.Motion, still=matchMedia('(prefers-reduced-motion:reduce)').matches, live=!!FM&&!still;
+const main=$('main'), air=$('#air'), sign=$('#sign');
+
+/* ---------- Neonkirjaimet ---------- */
+const A=['01110','10001','10001','11111','10001','10001','10001'];
+const FONT={H:['10001','10001','10001','11111','10001','10001','10001'],Y:['10001','10001','01010','00100','00100','00100','00100'],
+V:['10001','10001','10001','10001','10001','01010','00100'],U:['10001','10001','10001','10001','10001','10001','01110'],
+T:['11111','00100','00100','00100','00100','00100','00100'],O:['01110','10001','10001','10001','10001','10001','01110'],A,'Ä':['01010','00000',...A],
+2:['01110','10001','00001','00110','01000','10000','11111'],0:['01110','10001','10001','10001','10001','10001','01110'],7:['11111','00001','00010','00010','00100','00100','00100']};
+const words=$$('.word').map(el=>{
+  const t=el.dataset.w, rows=t.includes('Ä')?9:7, cells=[];
+  el.style.setProperty('--rows',rows);el.style.setProperty('--cols',t.length*6-1);
+  el.style.setProperty('--u',el.classList.contains('big')?'var(--n)':'var(--p)');
+  el.innerHTML='<canvas></canvas>'+[...t].map((ch,n)=>{
+    const g=FONT[ch], off=rows-g.length;
+    return `<span class="let" style="left:calc(${n*6}*var(--u))">`+g.map((row,r)=>[...row].map((v,c)=>{
+      if(v==='0')return'';cells.push([n*6+c,r+off]);
+      return `<i style="--c:${c};--r:${r+off}"${g.length===9&&r===0?' class="dot"':''}></i>`}).join('')).join('')+'</span>'}).join('');
+  return{el,cells,cv:el.querySelector('canvas'),lets:$$('.let',el),px:$$('i',el)};
+});
+function glow(w){
+  const u=parseFloat(getComputedStyle(w.px[0]).left)>=0?w.el.clientHeight/w.el.style.getPropertyValue('--rows'):8;
+  const pad=u*4, d=Math.min(devicePixelRatio||1,2), W=w.el.clientWidth+pad*2, H=w.el.clientHeight+pad*2, c=w.cv.getContext('2d');
+  w.cv.width=W*d;w.cv.height=H*d;Object.assign(w.cv.style,{left:-pad+'px',top:-pad+'px',width:W+'px',height:H+'px'});
+  c.scale(d,d);c.fillStyle=c.shadowColor=getComputedStyle(w.el).getPropertyValue('--k').trim();
+  for(const b of[u*3.2,u*1.4]){c.shadowBlur=b*d;c.globalAlpha=.55;c.beginPath();w.cells.forEach(([x,y])=>c.rect(pad+x*u,pad+y*u,u,u));c.fill()}
+}
+
+/* ---------- Pikselihahmot (vasen puoli, oikea peilataan) ---------- */
+const COL={k:'#3a0c34',b:'#c98258',d:'#a35f41',t:'#ffe6cf',a:'#7a4030',r:'#ff3d5f',p:'#ff9dbd',w:'#fff',s:'#74ffd8',S:'#2cc79f',g:'#a9b8d8',G:'#8393ba',f:'#f4f7ff',h:'#ff5fae',H:'#d6347f',y:'#fff07a',o:'#ffb13b'};
+const svg=(rows,mirror)=>{
+  const full=rows.map(r=>mirror?r+[...r].reverse().join(''):r), w=full[0].length;let o='';
+  full.forEach((r,y)=>{for(let x=0;x<w;){let n=1;while(r[x+n]===r[x])n++;if(COL[r[x]])o+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${COL[r[x]]}"/>`;x+=n}});
+  return `<svg viewBox="0 0 ${w} ${full.length}" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`};
+const PORO=['.a..a.....','.a..a.....','.aa.aa....','..aaaa....','....aakkkk','kkk.kkbbbb','kbbkkbbbbb','kpbbbbbbbb','.kkbbbbbbb','..kbbbbbbb','..kbbkkbbb','..kbbkwbbb','..kbbkkbtt','..kppbbttr','..kppbtttr','...kbttttt','...kkkttkk','...kssssss','...kSSssss','..kbkSSSSS','.kbbkttttt','.kbbkttttt','..kkbttttt','...kbbtttt','...kbbbbbb','...kddkkkk','...kkkk...'];
+const NORPPA=['.........w','........ww','.......kww','.....kkhhh','....khhhhh','...khhhhhh','...khhhhhh','..kffffff'+'f','..kfffffff','.kkkkkkkkk','.kgggggggg','kggggggggg','kggkkggggg','kggkwggggg','kggkkggfff','kppgggffkk','kppggfffff','.kggggfkff','.kkggggfkk','.kyyyyyyyy','..koyyyyyy','.kgkoooooo','kggkffffff','kggkffffff','.kkgffffff','..kgggffff','.kGGkkkkkk'.slice(0,10)];
+const STAR=['....y....','.y..y..y.','..y.w.y..','...www...','yywwwwwyy','...www...','..y.w.y..','.y..y..y.','....y....','....a....','....a....','....a....','....a....','....a....'];
+const poro=$('#poro'), norppa=$('#norppa');
+poro.insertAdjacentHTML('beforeend',svg(PORO,1)+'<span class="stick">'+svg(STAR)+'</span>');
+norppa.insertAdjacentHTML('beforeend',svg(NORPPA,1)+'<span class="stick">'+svg(STAR)+'</span>');
+
+/* ---------- Taivas, metsä ja mökki ---------- */
+let W=0,H=0,S=5,cols=0,rowsN=0,horizon=0;
+function paint(){
+  const cv=$('#sky'), c=cv.getContext('2d');cols=Math.ceil(W/S);rowsN=Math.ceil(H/S);cv.width=cols;cv.height=rowsN;
+  cv.style.width=cols*S+'px';cv.style.height=rowsN*S+'px';
+  const px=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x|0,y|0,w,h)};
+  const cast=$('#cast');horizon=Math.round((cast.offsetTop+cast.offsetHeight*.62)/S);
+  const bands=['#2a0826','#3d0b34','#5c1444','#862253','#b83a65','#e8637b'], bh=horizon/bands.length;
+  bands.forEach((f,i)=>{px(0,i*bh,cols,bh+2,f);if(i)for(let x=0;x<cols;x++)for(let y=0;y<3;y++)if((x+y)%2===0&&(y<2||x%4===0))px(x,i*bh-1-y,1,1,f)});
+  let q=7;const rnd=()=>(q=(q*16807)%2147483647)/2147483647;
+  for(let i=0;i<cols*horizon/170;i++){const x=rnd()*cols,y=rnd()*horizon*.7;px(x,y,1,1,rnd()>.6?'#fff':'#ffb7d6');if(rnd()>.88){px(x-1,y,3,1,'#fff');px(x,y-1,1,3,'#fff')}}
+  const hill=(b,a,f,k,o)=>{for(let x=0;x<cols;x++){const y=horizon+b-Math.round(a*(Math.sin(x/k+o)+Math.sin(x/k/2.3+o)*.6));px(x,y,1,rowsN-y,f)}};
+  hill(-7,4,'#d98cb4',26,1);
+  const tree=(x,y,n)=>{for(let i=0;i<n;i++){const half=1+(i%4)+Math.floor(i/4);px(x-half,y-n+i,half*2+1,1,i%4===0?'#f4fff9':(i%4===3?'#0f4a4b':'#1b7a6d'))}px(x-1,y,3,3,'#5a2036')};
+  const far=Math.max(6,cols/60|0);for(let i=0;i<cols/9;i++){const e=rnd();const x=e<.5?e*.62*cols:cols-(1-e)*.62*cols;tree(x|0,horizon-3+(rnd()*4|0),8+(rnd()*far|0)*2)}
+  hill(2,2.4,'#ffc4dd',34,3);
+  const mx=(cols/2)|0,my=horizon+3;
+  for(let i=0;i<8;i++)px(mx-2-i,my-17+i,5+i*2,1,i<3?'#fff':'#fff0f7');
+  px(mx-8,my-9,17,10,'#b3273f');for(let i=0;i<3;i++)px(mx-8,my-7+i*3,17,1,'#8d1933');px(mx+4,my-20,3,5,'#6b2a3f');px(mx+3,my-21,5,1,'#fff');
+  px(mx-6,my-7,5,5,'#fff');px(mx-5,my-6,3,3,'#ffe46b');px(mx+2,my-6,4,7,'#fff');px(mx+3,my-5,2,6,'#5a1230');
+  hill(7,2,'#ffe9f3',42,5.2);
+  for(let i=0;i<cols/3;i++)px(rnd()*cols,horizon+13+rnd()*(rowsN-horizon-13),2+rnd()*3,1,'#ffd0e4');
+}
+function aurora(t){
+  const cv=$('#aurora'), c=cv.getContext('2d'), n=S*2, w=Math.ceil(W/n), h=Math.ceil(H/n);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}else c.clearRect(0,0,w,h);
+  const top=horizon/2;
+  for(let x=0;x<w;x++)for(const o of[0,2.6]){
+    const y=top*(.2+o*.13)+Math.sin(x/9+t+o)*top*.1+Math.sin(x/4-t*.7+o)*1.5|0, l=2+top*.13*(1+Math.sin(x/5+t*1.3+o)*.7)|0;
+    c.fillStyle='#6df0cb';c.fillRect(x,y,1,1);c.fillStyle='#2f9f93';c.fillRect(x,y-1,1,1);if(l>3)c.fillRect(x,y-2,1,1);
+    c.fillStyle='#2b5f70';for(let k=2;k<l;k++)if((x+y-k)%2===0)c.fillRect(x,y-k-1,1,1)}
+}
+
+/* ---------- Koko ---------- */
+function size(){
+  W=main.clientWidth;const vh=innerHeight, wide=W>=640, st=document.documentElement.style;
+  const p=wide?Math.max(6,Math.min(13,(W-120)/61|0,(vh-370)/30|0)):Math.max(6,Math.min(11,(W-54)/38|0));
+  S=W<500?4:5;
+  st.setProperty('--p',p+'px');st.setProperty('--n',(wide?Math.floor(p*28/15):Math.round(p*1.5))+'px');st.setProperty('--s',(W<500?4.6:6)+'px');
+  H=main.scrollHeight;words.forEach(glow);paint();aurora(1);
+  const g=sign.getBoundingClientRect(), m=main.getBoundingClientRect();st.setProperty('--post',Math.max(40,(horizon+7)*S-(g.bottom-m.top)-8)+'px');
+}
+let lastW=0,lastH=0;const ro=new ResizeObserver(()=>{if(main.clientWidth!==lastW||Math.abs(main.clientHeight-lastH)>2){lastW=main.clientWidth;size();lastH=main.clientHeight;H=lastH;paint()}});ro.observe(main);
+size();
+
+/* ---------- Liike ---------- */
+const HEART=['0110110','1111111','1111111','0111110','0011100','0001000'], NEON=['#ff5fae','#74ffd8','#fff07a','#ffffff'];
+function boom(x,y,shape=pick(['ring','heart'])){
+  if(!live)return;
+  const col=pick(NEON), size=S+1, pts=[];
+  if(shape==='heart')HEART.forEach((r,j)=>[...r].forEach((v,i)=>v==='1'&&pts.push([(i-3)*17,(j-2.5)*17])));
+  else for(let k=0;k<2;k++)for(let a=0;a<14;a++)pts.push([Math.cos(a/14*6.283+k*.2)*(38+k*34),Math.sin(a/14*6.283+k*.2)*(38+k*34)]);
+  const box=document.createElement('b');box.style.transform=`translate(${x}px,${y}px)`;
+  box.innerHTML=pts.map(()=>`<b style="width:${size}px;height:${size}px;background:${shape==='heart'?'#ff5fae':Math.random()>.3?col:'#fff'}"></b>`).join('');air.append(box);
+  [...box.children].forEach((e,i)=>{const[a,b]=pts[i];
+    FM.animate(e,{transform:['translate(0px,0px) scale(1.6)',`translate(${a}px,${b}px) scale(1)`,`translate(${a*1.08}px,${b+38}px) scale(.3)`],opacity:[1,1,0]},{duration:1.5,times:[0,.4,1],ease:['easeOut','easeIn']})});
+  setTimeout(()=>box.remove(),1600);
+}
+function rocket(x,y,shape){
+  if(!live)return;
+  const e=document.createElement('b');e.style.cssText=`width:${S+1}px;height:${S*3}px;background:#fff07a`;air.append(e);
+  const from=horizon*S;FM.animate(e,{transform:[`translate(${x}px,${from}px)`,`translate(${x}px,${y}px)`]},{duration:.6,ease:'easeOut'});
+  setTimeout(()=>{e.remove();boom(x,y,shape)},600);
+}
+function hop(el){
+  if(!live)return;
+  FM.animate(el,{y:[0,-34,0,-12,0],scaleY:[.86,1.08,.9,1.02,1],scaleX:[1.1,.95,1.08,.99,1]},{duration:.85,ease:'easeInOut'});
+  const m=main.getBoundingClientRect(), r=el.getBoundingClientRect();
+  for(let i=0;i<3;i++){const h=document.createElement('b');h.style.width='26px';h.innerHTML=svg(HEART.map(s=>s.replace(/1/g,'h').replace(/0/g,'.')));air.append(h);
+    const x=r.left-m.left+r.width/2-13+(i-1)*30, y=r.top-m.top;
+    FM.animate(h,{transform:[`translate(${x}px,${y+20}px) scale(.3)`,`translate(${x+(i-1)*10}px,${y-34}px) scale(1)`,`translate(${x+(i-1)*16}px,${y-72}px) scale(1)`],opacity:[0,1,0]},{duration:1.3,delay:i*.12,ease:'easeOut'});
+    setTimeout(()=>h.remove(),1600)}
+}
+poro.onclick=()=>hop(poro);norppa.onclick=()=>hop(norppa);
+
+let run=0, loops=[], timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function play(){
+  if(!live)return;
+  run++;loops.forEach(a=>a.stop());loops=[];timers.forEach(clearTimeout);timers=[];
+  words.forEach((w,n)=>{
+    w.lets.forEach(l=>FM.animate(l,{y:[0,0]},{duration:.01}));w.cv.style.opacity=0;FM.animate(w.cv,{opacity:[0,0]},{duration:.01});
+    w.px.forEach((e,i)=>{
+      const d=n*.28+w.cells[i][0]*.014+R(0,.25);
+      FM.animate(e,{x:[R(-W/2,W/2),0],y:[R(-H*.6,H*.35),0],rotate:[pick([-180,-90,90,180]),0],scale:[R(.6,2),1]},{type:'spring',stiffness:70,damping:13,delay:d});
+      FM.animate(e,{opacity:[0,1]},{duration:.25,delay:d});
+    });
+    const on=1500+n*330;
+    // neonputki syttyy räpsähtäen
+    later(()=>{FM.animate(w.cv,{opacity:[0,1,.1,.9,.3,1]},{duration:.7,times:[0,.1,.2,.45,.6,1],ease:'linear'});
+      loops.push(FM.animate(w.cv,{opacity:[1,.72,1]},{duration:2.2+n*.3,delay:.8,repeat:Infinity,ease:'easeInOut'}));
+      w.lets.forEach((l,i)=>loops.push(FM.animate(l,{y:[0,-4,0]},{duration:1.8,delay:.8+i*.12,repeat:Infinity,repeatDelay:.8,ease:'easeInOut'})));
+      $$('.dot',w.el).forEach((e,i)=>loops.push(FM.animate(e,{y:[0,-7,0]},{duration:.5,delay:1.4+(i>>1)*.18,repeat:Infinity,repeatDelay:2.1,ease:'easeOut'})));
+    },on);
+  });
+  later(()=>{rocket(W*.16,H*.12,'ring');rocket(W*.84,H*.1,'heart');hop(poro);hop(norppa)},3000);
+}
+$('#again').onclick=()=>{scrollTo({top:0,behavior:'smooth'});play()};
+$('#fire').onclick=()=>{[0,170,360,560].forEach((d,i)=>setTimeout(()=>rocket(W*(.14+i*.24)+R(-14,14),R(H*.08,H*.36),i%2?'heart':'ring'),d));setTimeout(()=>{hop(poro);hop(norppa)},650)};
+main.addEventListener('pointerdown',e=>{if(e.target.closest('button,.talk'))return;const r=main.getBoundingClientRect();boom(e.clientX-r.left,e.clientY-r.top)});
+
+if(live){
+  // sana kerrallaan puhekuplaan
+  let k=0;$$('.talk p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(s=>`<span>${s}</span>`).join(' ');
+    $$('span',p).forEach(s=>FM.animate(s,{opacity:[0,1],y:[10,0]},{duration:.3,delay:.5+k++*.09}))});
+  FM.animate('.talk h2',{scale:[.7,1.06,1],opacity:[0,1,1]},{duration:.5,delay:.15});
+  FM.animate('#poro>svg',{scaleY:[1,.965,1]},{duration:1.3,repeat:Infinity,ease:'easeInOut'});
+  FM.animate('#norppa>svg',{scaleY:[1,.96,1],rotate:[-2,2,-2]},{duration:1.9,repeat:Infinity,ease:'easeInOut'});
+  $$('.pal>svg').forEach(s=>s.style.transformOrigin='50% 100%');
+  $$('.stick').forEach((s,i)=>FM.animate(s,{rotate:i?[-8,14,-8]:[8,-14,8]},{duration:1.1,repeat:Infinity,ease:'easeInOut'}));
+  $$('.stick svg').forEach((s,i)=>{const rays=$$('rect[fill="#fff07a"]',s);setInterval(()=>rays.forEach(r=>r.style.opacity=Math.random()>.35?1:0),140+i*30)});
+  for(let i=0;i<26;i++){const f=document.createElement('b'), z=pick([3,4,6]), x=R(0,100);f.style.cssText=`width:${z}px;height:${z}px;background:#fff;opacity:${z/7};left:${x}%`;air.append(f);
+    const d=R(8,17);FM.animate(f,{transform:['translate(0px,-12px)',`translate(${R(-20,20)}px,${H*.5}px)`,`translate(${R(-34,34)}px,${H}px)`]},{duration:d,delay:-R(0,d),repeat:Infinity,ease:'linear'})}
+  let t=1;setInterval(()=>{if(!document.hidden)aurora(t+=.09)},130);
+  setInterval(()=>{if(!document.hidden)rocket(Math.random()>.5?R(W*.04,W*.2):R(W*.8,W*.96),R(H*.06,H*.4))},3600);
+  play();
+}
+}
+</script>
+</body>
+</html>
